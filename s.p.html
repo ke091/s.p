@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2025 학교 축제 · 부스 체크인</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pretendard/1.3.9/static/pretendard.min.css">
+<style>
+:root{
+  --ink:#1A1C2E;
+  --paper:#FFFDF7;
+  --card:#FFFFFF;
+  --blue:#3D5AFE;
+  --blue-dk:#2A3EB1;
+  --coral:#FF5C5C;
+  --sun:#FFC93C;
+  --mint:#2BC4A8;
+  --line:#E8E4D8;
+  --muted:#8A8DA3;
+  --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 60px;}
+
+/* ── 헤더 ── */
+header{
+  text-align:center;
+  padding:28px 0 8px;
+}
+.fest-badge{
+  display:inline-block;
+  background:var(--ink);
+  color:var(--sun);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.18em;
+  padding:5px 14px;
+  border-radius:99px;
+  margin-bottom:10px;
+}
+h1{
+  font-size:26px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  line-height:1.25;
+}
+h1 .accent{color:var(--blue);}
+.sub{font-size:13px;color:var(--muted);margin-top:6px;}
+
+/* ── 역할 탭 ── */
+.tabs{
+  display:flex;
+  gap:6px;
+  background:#F0EDE3;
+  border-radius:14px;
+  padding:5px;
+  margin:20px 0 22px;
+}
+.tab{
+  flex:1;
+  border:none;
+  background:transparent;
+  font-family:inherit;
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--muted);
+  padding:11px 4px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:all .18s;
+}
+.tab:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+.tab.on{background:var(--ink);color:#fff;box-shadow:0 2px 8px rgba(26,28,46,.25);}
+
+/* ── 카드 ── */
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:20px;
+  margin-bottom:14px;
+  box-shadow:0 1px 3px rgba(26,28,46,.05);
+}
+.card h2{font-size:16px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.card h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);}
+
+label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:12px 0 6px;}
+select,input[type=text]{
+  width:100%;
+  font-family:inherit;
+  font-size:15px;
+  padding:12px 14px;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+  color:var(--ink);
+  appearance:none;
+}
+select:focus,input:focus{outline:none;border-color:var(--blue);}
+.selwrap{position:relative;}
+.selwrap::after{
+  content:"▾";position:absolute;right:14px;top:50%;
+  transform:translateY(-50%);color:var(--muted);pointer-events:none;font-size:13px;
+}
+
+.btn{
+  width:100%;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:800;
+  padding:14px;
+  border:none;
+  border-radius:13px;
+  cursor:pointer;
+  margin-top:16px;
+  transition:transform .12s, box-shadow .12s;
+}
+.btn:active{transform:scale(.98);}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+.btn.primary{background:var(--blue);color:#fff;box-shadow:0 4px 14px rgba(61,90,254,.35);}
+.btn.ghost{background:#F0EDE3;color:var(--ink);}
+.btn.danger{background:var(--coral);color:#fff;}
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;}
+
+.btn-sm{
+  font-family:inherit;font-size:12.5px;font-weight:700;
+  padding:8px 14px;border:none;border-radius:9px;cursor:pointer;
+}
+.btn-sm.ok{background:var(--mint);color:#fff;}
+.btn-sm.no{background:#F0EDE3;color:var(--muted);}
+
+/* ── 스탬프 카드 ── */
+.stampgrid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:6px;
+}
+.stamp{
+  aspect-ratio:1;
+  border:2px dashed var(--line);
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  font-size:11px;
+  font-weight:700;
+  color:var(--muted);
+  text-align:center;
+  padding:6px;
+  position:relative;
+  background:#fff;
+}
+.stamp.got{
+  border:2.5px solid var(--coral);
+  color:var(--coral);
+  background:#FFF5F5;
+  transform:rotate(-6deg);
+  box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 4.5px var(--coral);
+  animation:stampIn .35s cubic-bezier(.2,1.6,.4,1);
+}
+.stamp.got::after{
+  content:"방문";
+  position:absolute;
+  bottom:9px;
+  font-size:9px;
+  letter-spacing:.2em;
+  color:var(--coral);
+  opacity:.8;
+}
+.stamp.pend{
+  border:2px dashed var(--sun);
+  color:#B8860B;
+  background:#FFFBEF;
+}
+.stamp .big{font-size:14px;font-weight:800;color:inherit;}
+@keyframes stampIn{
+  0%{transform:rotate(-6deg) scale(1.6);opacity:0;}
+  100%{transform:rotate(-6deg) scale(1);opacity:1;}
+}
+@media (prefers-reduced-motion:reduce){
+  .stamp.got{animation:none;}
+  .btn:active{transform:none;}
+}
+
+/* ── 리스트 ── */
+.row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+.row:last-child{border-bottom:none;}
+.row .who{font-size:14.5px;font-weight:700;}
+.row .meta{font-size:12px;color:var(--muted);margin-top:2px;}
+.row .acts{display:flex;gap:6px;flex-shrink:0;}
+
+/* ── 리더보드 ── */
+.lb{list-style:none;}
+.lb li{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 12px;
+  border-radius:12px;
+  margin-bottom:7px;
+  background:#FAF8F1;
+}
+.lb li.top1{background:linear-gradient(90deg,#FFF3CC,#FFFBEF);border:1.5px solid var(--sun);}
+.lb li.top2{background:#F4F4F8;}
+.lb li.top3{background:#FBF1EC;}
+.rank{
+  width:30px;height:30px;
+  border-radius:50%;
+  background:var(--ink);
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.top1 .rank{background:var(--sun);color:var(--ink);}
+.lb .cls{font-size:14.5px;font-weight:800;flex:1;}
+.lb .cnt{font-size:16px;font-weight:800;color:var(--blue);}
+.lb .cnt small{font-size:11px;color:var(--muted);font-weight:600;margin-left:2px;}
+.barbg{height:5px;background:#ECE8DC;border-radius:99px;margin-top:5px;overflow:hidden;}
+.bar{height:100%;background:var(--blue);border-radius:99px;transition:width .4s;}
+
+/* ── 상태 / 토스트 ── */
+.empty{
+  text-align:center;
+  color:var(--muted);
+  font-size:13.5px;
+  padding:26px 10px;
+  line-height:1.6;
+}
+.toast{
+  position:fixed;
+  left:50%;bottom:26px;
+  transform:translateX(-50%) translateY(80px);
+  background:var(--ink);
+  color:#fff;
+  font-size:13.5px;
+  font-weight:700;
+  padding:12px 20px;
+  border-radius:99px;
+  box-shadow:0 8px 24px rgba(26,28,46,.3);
+  transition:transform .3s cubic-bezier(.2,1.2,.4,1);
+  z-index:99;
+  max-width:90vw;
+  text-align:center;
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.statline{
+  display:flex;gap:10px;margin-bottom:14px;
+}
+.statbox{
+  flex:1;background:#FAF8F1;border-radius:12px;
+  padding:12px;text-align:center;
+}
+.statbox .n{font-size:21px;font-weight:800;color:var(--blue);}
+.statbox .l{font-size:11px;color:var(--muted);font-weight:700;margin-top:2px;}
+.refresh{
+  font-size:11.5px;color:var(--muted);
+  text-align:right;margin-top:10px;
+}
+.pill{
+  display:inline-block;font-size:10.5px;font-weight:800;
+  padding:3px 9px;border-radius:99px;
+}
+.pill.p{background:#FFF3CC;color:#9A7000;}
+.pill.a{background:#E0F7F1;color:#13836C;}
+.notice{
+  font-size:12px;color:var(--muted);line-height:1.65;
+  background:#FAF8F1;border-radius:12px;padding:12px 14px;margin-top:14px;
+}
+.hidden{display:none;}
+.spin{
+  display:inline-block;width:14px;height:14px;
+  border:2px solid var(--line);border-top-color:var(--blue);
+  border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:6px;
+}
+@keyframes sp{to{transform:rotate(360deg);}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="fest-badge">2025.07.16 WED</div>
+    <h1>학교 축제<br><span class="accent">부스 체크인</span></h1>
+    <p class="sub">부스를 방문하고 스탬프를 모아 우리 반 1위에 도전!</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-view="student" role="tab">👨‍🎓 학생</button>
+    <button class="tab" data-view="booth" role="tab">🏪 부스 운영</button>
+    <button class="tab" data-view="admin" role="tab">🛠️ 관리자</button>
+  </div>
+
+  <!-- ════════ 학생 화면 ════════ -->
+  <section id="view-student">
+    <div class="card" id="student-setup">
+      <h2><span class="dot"></span>내 정보 입력</h2>
+      <label for="st-class">우리 반</label>
+      <div class="selwrap"><select id="st-class"></select></div>
+      <label for="st-name">이름</label>
+      <input type="text" id="st-name" placeholder="예) 김민준" maxlength="10" autocomplete="off">
+      <button class="btn primary" id="st-start">시작하기</button>
+    </div>
+
+    <div id="student-main" class="hidden">
+      <div class="card">
+        <h2><span class="dot" style="background:var(--coral)"></span><span id="st-hello"></span>의 스탬프 카드</h2>
+        <div class="stampgrid" id="stampgrid"></div>
+        <p class="refresh" id="st-refresh-info"></p>
+      </div>
+      <div class="card">
+        <h2><span class="dot"></span>부스 체크인 요청</h2>
+        <label for="st-booth">방문한 부스</label>
+        <div class="selwrap"><select id="st-booth"></select></div>
+        <button class="btn primary" id="st-checkin">체크인 요청 보내기</button>
+        <div class="notice">체크인 요청 후 <b>부스 운영자가 승인</b>하면 스탬프가 찍혀요. 승인된 스탬프 1개 = 우리 반 점수 1점!</div>
+      </div>
+      <button class="btn ghost" id="st-logout">내 정보 다시 입력</button>
+    </div>
+  </section>
+
+  <!-- ════════ 부스 운영 화면 ════════ -->
+  <section id="view-booth" class="hidden">
+    <div class="card">
+      <h2><span class="dot" style="background:var(--mint)"></span>운영 부스 선택</h2>
+      <label for="bo-booth">내가 운영하는 부스</label>
+      <div class="selwrap"><select id="bo-booth"></select></div>
+    </div>
+    <div class="card">
+      <h2><span class="dot" style="background:var(--sun)"></span>승인 대기 중 <span id="bo-pend-count" class="pill p">0건</span></h2>
+      <div id="bo-pending"><p class="empty">부스를 선택하면 대기 목록이 표시돼요.</p></div>
+      <p class="refresh">8초마다 자동 새로고침 · <a href="#" id="bo-refresh" style="color:var(--blue)">지금 새로고침</a></p>
+    </div>
+    <div class="card">
+      <h2><span class="dot" style="background:var(--mint)"></span>오늘 승인한 방문 <span id="bo-appr-count" class="pill a">0명</span></h2>
+      <div id="bo-approved"><p class="empty">아직 승인 내역이 없어요.</p></div>
+    </div>
+  </section>
+
+  <!-- ════════ 관리자 화면 ════════ -->
+  <section id="view-admin" class="hidden">
+    <div class="card" id="admin-lock">
+      <h2><span class="dot" style="background:var(--ink)"></span>관리자 인증</h2>
+      <label for="ad-pin">관리자 비밀번호</label>
+      <input type="text" id="ad-pin" placeholder="기본값: 0716" inputmode="numeric" autocomplete="off">
+      <button class="btn primary" id="ad-unlock">접속</button>
+      <div class="notice">기본 비밀번호는 <b>0716</b>(축제 날짜)이에요. 코드에서 변경할 수 있어요.</div>
+    </div>
+
+    <div id="admin-main" class="hidden">
+      <div class="statline">
+        <div class="statbox"><div class="n" id="ad-total">0</div><div class="l">총 승인 스탬프</div></div>
+        <div class="statbox"><div class="n" id="ad-pending">0</div><div class="l">승인 대기</div></div>
+        <div class="statbox"><div class="n" id="ad-students">0</div><div class="l">참여 학생</div></div>
+      </div>
+      <div class="card">
+        <h2><span class="dot" style="background:var(--sun)"></span>🏆 반별 실시간 순위</h2>
+        <ul class="lb" id="leaderboard"></ul>
+        <p class="refresh">8초마다 자동 새로고침 · <a href="#" id="ad-refresh" style="color:var(--blue)">지금 새로고침</a></p>
+      </div>
+      <div class="card">
+        <h2><span class="dot" style="background:var(--coral)"></span>데이터 관리</h2>
+        <div class="notice">⚠️ 초기화하면 모든 체크인 기록이 삭제돼요. 축제 시작 전 테스트 데이터 정리용으로만 사용하세요.</div>
+        <button class="btn danger" id="ad-reset">전체 기록 초기화</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════ 설정 ═══════════ */
+const ADMIN_PIN = "0716";
+const CLASSES = [
+  {id:"c11", label:"1학년 1반"},
+  {id:"c12", label:"1학년 2반"},
+  {id:"c13", label:"1학년 3반"},
+  {id:"c21", label:"2학년 1반"},
+  {id:"c22", label:"2학년 2반"},
+  {id:"c23", label:"2학년 3반"},
+  {id:"c3e", label:"3학년 전기과"},
+  {id:"c3t", label:"3학년 통신과"},
+  {id:"c3j", label:"3학년 전자과"},
+];
+// 각 반이 부스 하나씩 운영
+const BOOTHS = CLASSES.map(c => ({id:c.id, label:c.label + " 부스"}));
+const clsLabel = id => (CLASSES.find(c=>c.id===id)||{}).label || id;
+const boothLabel = id => (BOOTHS.find(b=>b.id===id)||{}).label || id;
+
+/* ═══════════ 공용 ═══════════ */
+const $ = s => document.querySelector(s);
+let toastTimer;
+function toast(msg){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove("show"), 2600);
+}
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+/* 저장 구조: booth:{boothId} → JSON 배열 [{id,name,classId,status,ts}] (shared) */
+async function getBooth(boothId){
+  try{
+    const r = await window.storage.get("booth:"+boothId, true);
+    return r ? JSON.parse(r.value) : [];
+  }catch(e){ return []; }
+}
+async function setBooth(boothId, arr){
+  try{
+    await window.storage.set("booth:"+boothId, JSON.stringify(arr), true);
+    return true;
+  }catch(e){ toast("저장 실패 — 다시 시도해 주세요"); return false; }
+}
+async function getAllBooths(){
+  const out = {};
+  for(const b of BOOTHS){ out[b.id] = await getBooth(b.id); }
+  return out;
+}
+
+/* ═══════════ 탭 전환 ═══════════ */
+const views = {student:"#view-student", booth:"#view-booth", admin:"#view-admin"};
+document.querySelectorAll(".tab").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll(".tab").forEach(b=>b.classList.remove("on"));
+    btn.classList.add("on");
+    Object.values(views).forEach(v=>$(v).classList.add("hidden"));
+    $(views[btn.dataset.view]).classList.remove("hidden");
+    if(btn.dataset.view==="booth") refreshBoothView();
+    if(btn.dataset.view==="admin" && adminUnlocked) refreshAdmin();
+    if(btn.dataset.view==="student" && me) refreshStamps();
+  });
+});
+
+/* ═══════════ 학생 화면 ═══════════ */
+let me = null; // {name, classId}
+const stClassSel = $("#st-class");
+const stBoothSel = $("#st-booth");
+CLASSES.forEach(c=>{
+  stClassSel.insertAdjacentHTML("beforeend", `<option value="${c.id}">${c.label}</option>`);
+});
+BOOTHS.forEach(b=>{
+  stBoothSel.insertAdjacentHTML("beforeend", `<option value="${b.id}">${b.label}</option>`);
+});
+
+$("#st-start").addEventListener("click", ()=>{
+  const name = $("#st-name").value.trim();
+  if(!name){ toast("이름을 입력해 주세요"); return; }
+  me = { name, classId: stClassSel.value };
+  $("#st-hello").textContent = `${clsLabel(me.classId)} ${me.name}`;
+  $("#student-setup").classList.add("hidden");
+  $("#student-main").classList.remove("hidden");
+  refreshStamps();
+});
+$("#st-logout").addEventListener("click", ()=>{
+  me = null;
+  $("#student-setup").classList.remove("hidden");
+  $("#student-main").classList.add("hidden");
+});
+
+$("#st-checkin").addEventListener("click", async ()=>{
+  if(!me) return;
+  const boothId = stBoothSel.value;
+  const btn = $("#st-checkin");
+  btn.disabled = true; btn.innerHTML = `<span class="spin"></span>요청 중...`;
+  const list = await getBooth(boothId);
+  const dup = list.find(x=>x.name===me.name && x.classId===me.classId);
+  if(dup){
+    toast(dup.status==="approved" ? "이미 방문 완료한 부스예요!" : "이미 승인 대기 중이에요!");
+  }else{
+    list.push({id:uid(), name:me.name, classId:me.classId, status:"pending", ts:Date.now()});
+    if(await setBooth(boothId, list)) toast("체크인 요청 완료! 부스 운영자의 승인을 기다려요 ⏳");
+  }
+  btn.disabled = false; btn.textContent = "체크인 요청 보내기";
+  refreshStamps();
+});
+
+async function refreshStamps(){
+  if(!me) return;
+  const all = await getAllBooths();
+  const grid = $("#stampgrid");
+  grid.innerHTML = "";
+  let got = 0;
+  for(const b of BOOTHS){
+    const mine = (all[b.id]||[]).find(x=>x.name===me.name && x.classId===me.classId);
+    const cls = mine ? (mine.status==="approved" ? "got" : "pend") : "";
+    if(mine && mine.status==="approved") got++;
+    const short = b.label.replace("학년 ","-").replace("반 부스","").replace(" 부스","").replace("3-","3·");
+    grid.insertAdjacentHTML("beforeend",
+      `<div class="stamp ${cls}"><span class="big">${short}</span>${mine&&mine.status==="pending"?"<span style='font-size:9px'>대기중</span>":""}</div>`);
+  }
+  $("#st-refresh-info").textContent = `스탬프 ${got} / ${BOOTHS.length}개 · ${new Date().toLocaleTimeString("ko-KR")} 기준`;
+}
+
+/* ═══════════ 부스 운영 화면 ═══════════ */
+const boSel = $("#bo-booth");
+boSel.insertAdjacentHTML("beforeend", `<option value="">— 부스를 선택하세요 —</option>`);
+BOOTHS.forEach(b=>{
+  boSel.insertAdjacentHTML("beforeend", `<option value="${b.id}">${b.label}</option>`);
+});
+boSel.addEventListener("change", refreshBoothView);
+$("#bo-refresh").addEventListener("click", e=>{e.preventDefault(); refreshBoothView();});
+
+async function refreshBoothView(){
+  const boothId = boSel.value;
+  const pendBox = $("#bo-pending"), apprBox = $("#bo-approved");
+  if(!boothId){
+    pendBox.innerHTML = `<p class="empty">부스를 선택하면 대기 목록이 표시돼요.</p>`;
+    apprBox.innerHTML = `<p class="empty">아직 승인 내역이 없어요.</p>`;
+    $("#bo-pend-count").textContent = "0건";
+    $("#bo-appr-count").textContent = "0명";
+    return;
+  }
+  const list = await getBooth(boothId);
+  const pend = list.filter(x=>x.status==="pending").sort((a,b)=>a.ts-b.ts);
+  const appr = list.filter(x=>x.status==="approved").sort((a,b)=>b.ts-a.ts);
+  $("#bo-pend-count").textContent = pend.length + "건";
+  $("#bo-appr-count").textContent = appr.length + "명";
+
+  pendBox.innerHTML = pend.length ? "" : `<p class="empty">대기 중인 체크인이 없어요 🎈</p>`;
+  pend.forEach(x=>{
+    pendBox.insertAdjacentHTML("beforeend", `
+      <div class="row">
+        <div><div class="who">${esc(x.name)}</div><div class="meta">${clsLabel(x.classId)} · ${time(x.ts)}</div></div>
+        <div class="acts">
+          <button class="btn-sm ok" data-act="ok" data-id="${x.id}">승인</button>
+          <button class="btn-sm no" data-act="no" data-id="${x.id}">거절</button>
+        </div>
+      </div>`);
+  });
+  apprBox.innerHTML = appr.length ? "" : `<p class="empty">아직 승인 내역이 없어요.</p>`;
+  appr.slice(0,15).forEach(x=>{
+    apprBox.insertAdjacentHTML("beforeend", `
+      <div class="row">
+        <div><div class="who">${esc(x.name)}</div><div class="meta">${clsLabel(x.classId)} · ${time(x.ts)}</div></div>
+        <span class="pill a">승인됨</span>
+      </div>`);
+  });
+
+  pendBox.querySelectorAll("button").forEach(btn=>{
+    btn.addEventListener("click", async ()=>{
+      btn.disabled = true;
+      const fresh = await getBooth(boothId);
+      const item = fresh.find(x=>x.id===btn.dataset.id);
+      if(item){
+        if(btn.dataset.act==="ok"){ item.status="approved"; item.ts=Date.now(); }
+        else { fresh.splice(fresh.indexOf(item),1); }
+        await setBooth(boothId, fresh);
+        toast(btn.dataset.act==="ok" ? `${item.name} 승인 완료 ✅` : "요청을 거절했어요");
+      }
+      refreshBoothView();
+    });
+  });
+}
+
+/* ═══════════ 관리자 화면 ═══════════ */
+let adminUnlocked = false;
+$("#ad-unlock").addEventListener("click", ()=>{
+  if($("#ad-pin").value.trim() === ADMIN_PIN){
+    adminUnlocked = true;
+    $("#admin-lock").classList.add("hidden");
+    $("#admin-main").classList.remove("hidden");
+    refreshAdmin();
+  }else{
+    toast("비밀번호가 맞지 않아요");
+  }
+});
+$("#ad-refresh").addEventListener("click", e=>{e.preventDefault(); refreshAdmin();});
+$("#ad-reset").addEventListener("click", async ()=>{
+  if(!confirm("정말 모든 체크인 기록을 삭제할까요?\n이 작업은 되돌릴 수 없어요.")) return;
+  for(const b of BOOTHS){ await setBooth(b.id, []); }
+  toast("전체 기록을 초기화했어요");
+  refreshAdmin();
+});
+
+async function refreshAdmin(){
+  const all = await getAllBooths();
+  const scores = {}; CLASSES.forEach(c=>scores[c.id]=0);
+  let total=0, pending=0;
+  const students = new Set();
+  for(const bId in all){
+    for(const x of all[bId]){
+      students.add(x.classId+"|"+x.name);
+      if(x.status==="approved"){ scores[x.classId]=(scores[x.classId]||0)+1; total++; }
+      else pending++;
+    }
+  }
+  $("#ad-total").textContent = total;
+  $("#ad-pending").textContent = pending;
+  $("#ad-students").textContent = students.size;
+
+  const ranked = CLASSES.map(c=>({...c, score:scores[c.id]||0}))
+    .sort((a,b)=>b.score-a.score);
+  const max = Math.max(1, ranked[0].score);
+  const lb = $("#leaderboard");
+  lb.innerHTML = "";
+  ranked.forEach((c,i)=>{
+    const cls = i===0?"top1":i===1?"top2":i===2?"top3":"";
+    lb.insertAdjacentHTML("beforeend", `
+      <li class="${cls}">
+        <div class="rank">${i+1}</div>
+        <div style="flex:1">
+          <div class="cls">${i===0?"🏆 ":""}${c.label}</div>
+          <div class="barbg"><div class="bar" style="width:${(c.score/max*100).toFixed(0)}%"></div></div>
+        </div>
+        <div class="cnt">${c.score}<small>점</small></div>
+      </li>`);
+  });
+}
+
+/* ═══════════ 유틸 & 자동 새로고침 ═══════════ */
+function esc(s){ return s.replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+function time(ts){ return new Date(ts).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}); }
+
+setInterval(()=>{
+  if(!$("#view-booth").classList.contains("hidden") && boSel.value) refreshBoothView();
+  if(!$("#view-admin").classList.contains("hidden") && adminUnlocked) refreshAdmin();
+  if(!$("#view-student").classList.contains("hidden") && me) refreshStamps();
+}, 8000);
+</script>
+</body>
+</html>
